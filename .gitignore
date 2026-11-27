@@ -13,3 +13,10 @@ Thumbs.db
 load.py
 *.py
 code.txt
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+build/
+!.mvn/wrapper/maven-wrapper.jar

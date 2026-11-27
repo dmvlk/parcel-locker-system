@@ -1,0 +1,126 @@
+:root {
+    --bg: #f7f7f7;
+    --panel: #ffffff;
+    --border: #e0e0e0;
+    --border-light: #eef1f5;
+    --text: #222;
+    --muted: #666;
+    --primary: #2d6cdf;
+    --primary-hover: #245bb8;
+    --danger: #c0392b;
+    --radius: 6px;
+    --font: "Segoe UI", -apple-system, "DejaVu Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a { color: var(--primary); text-decoration: none; }
+
+/* ─── Верхняя панель ─────────────────────────────── */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+.topbar .logo { font-weight: 700; color: var(--primary); font-size: 18px; }
+.topbar nav { display: flex; gap: 16px; }
+.topbar nav a { color: var(--muted); }
+.topbar nav a.active { color: var(--text); font-weight: 600; }
+.topbar .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+
+.content { padding: 16px; max-width: 1200px; margin: 0 auto; }
+
+/* ─── Заголовки ──────────────────────────────────── */
+h1, h2, h3 { font-weight: 700; color: var(--text); margin: 0 0 12px 0; }
+h1 { font-size: 18px; }
+h2 { font-size: 17px; }
+h3 { font-size: 14px; }
+
+/* ─── Карточки ───────────────────────────────────── */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.card label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; align-items: flex-start; }
+
+/* ─── Поля ввода ─────────────────────────────────── */
+input, select, textarea {
+    padding: 6px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ─── Кнопки ─────────────────────────────────────── */
+button {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+}
+button:hover { background: var(--primary-hover); }
+button.secondary { background: #e5e7eb; color: var(--text); }
+button.danger { background: var(--danger); margin-left: 6px; }
+button.link-btn { background: transparent; color: var(--primary); padding: 0; }
+
+/* ─── Таблица ────────────────────────────────────── */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.table th, .table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+    font-size: 13px;
+}
+.table th { background: #f0f0f0; font-weight: 600; }
+.table tr:last-child td { border-bottom: 0; }
+
+/* ─── Сообщения ──────────────────────────────────── */
+.error { color: var(--danger); background: #fee2e2; padding: 6px 10px; border-radius: var(--radius); }
+.info  { color: #065f46; background: #d1fae5; padding: 6px 10px; border-radius: var(--radius); }
+.hint  { color: var(--muted); font-size: 11px; }
+
+/* ─── Статистика ─────────────────────────────────── */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 10px; }
+.stats-grid .card { align-items: center; }
+.stats-grid .card b { color: var(--muted); font-size: 11px; }
+.stats-grid .card span { font-size: 22px; font-weight: 700; }
+
+/* ─── Логин ──────────────────────────────────────── */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.auth-card { width: 340px; display: flex; flex-direction: column; gap: 10px; }

@@ -18,6 +18,29 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+  backend:
+    build: ./backend
+    container_name: parcel-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Spring Boot должен подключаться к контейнеру db, а не к localhost
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./web-client
+    container_name: parcel-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80" # Открываем фронтенд на localhost:3000
 
 volumes:
   pgdata:

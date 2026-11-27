@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:47287/postamat_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+app:
+  jwt:
+    secret: "change-me-in-prod-please-change-me-in-prod-0123456789"
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000"
