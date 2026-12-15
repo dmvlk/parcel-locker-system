@@ -15,3 +15,8 @@ docker compose up --build -d
 ```bash
 mvn clean javafx:run
 ```
+
+## Android-клиент
+
+Android-клиент на Java находится в [`android-client`](./android-client/README.md).
+Откройте этот каталог в Android Studio после запуска backend и PostgreSQL.

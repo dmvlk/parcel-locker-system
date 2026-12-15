@@ -19,4 +19,6 @@ yarn-debug.log*
 yarn-error.log*
 dist/
 build/
+.gradle/
+local.properties
 !.mvn/wrapper/maven-wrapper.jar

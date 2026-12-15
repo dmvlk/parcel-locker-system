@@ -1,0 +1,1 @@
+-keep class ru.mirea.postamat.android.model.** { *; }
